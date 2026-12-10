@@ -43,9 +43,9 @@ struct StripingRound1 {
 
 impl MapReduceTask for StripingRound1 {
     type Input = MvmInput;
+    type IntermediateValue = StripeElement;
     /// Composite key `(row_index, stripe_index)`.
     type IntermediateKey = (usize, usize);
-    type IntermediateValue = StripeElement;
     /// Partial dot product `partial(i, s)` for row `i` within stripe `s`.
     type Output = f64;
 
