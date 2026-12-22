@@ -11,7 +11,6 @@
 //!    entries under relational set semantics.
 //! 3. **Reduce Phase:** Emits each unique matching row.
 
-use std::collections::HashSet;
 use std::sync::Arc;
 
 use crate::core::traits::{MapReduceEngine, MapReduceTask};
@@ -74,10 +73,10 @@ pub struct SelectionMapReduce {
 
 impl MapReduceTask for SelectionMapReduce {
     type Input = Row;
-    /// The entire row acts as the key to preserve tuple integrity and enable set deduplication.
-    type IntermediateKey = Row;
     /// Zero-sized type (`0` bytes) used as payload since no aggregation is required.
     type IntermediateValue = ();
+    /// The entire row acts as the key to preserve tuple integrity and enable set deduplication.
+    type IntermediateKey = Row;
     type Output = Row;
 
     fn map(&self, row: Self::Input) -> Vec<(Self::IntermediateKey, Self::IntermediateValue)> {
@@ -127,6 +126,7 @@ pub fn select_rows<E: MapReduceEngine>(
 
 #[cfg(test)]
 mod tests {
+    use std::collections::HashSet;
     use super::*;
     use crate::engines::rayon_pool::RayonEngine;
     use crate::engines::sequential::SequentialEngine;

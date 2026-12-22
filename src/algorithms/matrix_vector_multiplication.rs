@@ -99,10 +99,10 @@ struct StripingRound2;
 impl MapReduceTask for StripingRound2 {
     /// Tuple of `((row_index, stripe_index), partial_sum)` produced by Round 1.
     type Input = ((usize, usize), f64);
-    /// Target row index `i`.
-    type IntermediateKey = usize;
     /// Partial sum value from a single stripe.
     type IntermediateValue = f64;
+    /// Target row index `i`.
+    type IntermediateKey = usize;
     /// Final computed value $y_i$ for row `i`.
     type Output = f64;
 
